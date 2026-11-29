@@ -36,9 +36,9 @@ function OrgBlock({ children }: { children: React.ReactNode }) {
 function RoleBadge({ label, accent = false }: { label: string; accent?: boolean }) {
   return (
     <div
-      className={`inline-flex font-mono text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm w-fit ${
+      className={`inline-flex font-mono text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm w-fit ${
         accent
-          ? "bg-[var(--color-accent)]/10 text-[var(--color-accent)] border border-[var(--color-accent)]/20"
+          ? "bg-[var(--color-accent-ink)]/10 text-[var(--color-accent-ink)] border border-[var(--color-accent-ink)]/20"
           : "bg-black/5 text-[#0A0A0A]"
       }`}
     >
@@ -69,11 +69,10 @@ export default function Experience() {
     >
       <div className="max-w-7xl mx-auto flex flex-col items-start mb-12">
         <SectionHeader
-          pillText="EXPERIENCE.LOG"
           title={
             <>
               Leadership & <br />
-              <span className="font-serif italic font-normal text-[var(--color-accent)]">Impact.</span>
+              <span className="font-serif italic font-normal text-[var(--color-accent-ink)]">Impact.</span>
             </>
           }
           theme="light"
@@ -108,7 +107,7 @@ export default function Experience() {
                 <div className="flex flex-col relative space-y-12 mb-10">
                   <div className="absolute top-3 bottom-0 left-[7px] w-[1px] bg-black/10">
                     <motion.div
-                      className="absolute top-0 w-full bg-[var(--color-accent)] origin-top"
+                      className="absolute top-0 w-full bg-[var(--color-accent-ink)] origin-top"
                       style={{ scaleY: foreseScaleY, bottom: 0 }}
                     />
                   </div>
@@ -118,7 +117,7 @@ export default function Experience() {
                     <SubTimelineDot active={true} />
                     <div className="w-full pl-8 text-left">
                       <div className="flex flex-col mb-3">
-                        <span className="font-mono text-sm font-bold uppercase tracking-widest text-[var(--color-accent)] mb-1">
+                        <span className="font-mono text-sm font-bold uppercase tracking-widest text-[var(--color-accent-ink)] mb-1">
                           Executive Director
                         </span>
                         <span className="font-mono text-xs font-medium uppercase tracking-widest opacity-80">
@@ -135,9 +134,9 @@ export default function Experience() {
                           <motion.span
                             key={tag}
                             whileHover={{ backgroundColor: "rgba(255,69,0,0.15)", borderColor: "rgba(255,69,0,0.4)" }}
-                            className={`font-mono text-[10px] font-semibold px-2 py-1 uppercase tracking-widest cursor-default transition-colors ${
+                            className={`font-mono text-xs font-semibold px-2 py-1 uppercase tracking-widest cursor-default transition-colors ${
                               i === 0
-                                ? "bg-[var(--color-accent)]/10 text-[var(--color-accent)] border border-[var(--color-accent)]/20"
+                                ? "bg-[var(--color-accent-ink)]/10 text-[var(--color-accent-ink)] border border-[var(--color-accent-ink)]/20"
                                 : "bg-white border border-black/10 text-[#0A0A0A]"
                             }`}
                           >
@@ -156,7 +155,7 @@ export default function Experience() {
                         <span className="font-mono text-sm font-bold uppercase tracking-widest text-[#0A0A0A] mb-1">
                           Member
                         </span>
-                        <span className="font-mono text-xs font-medium uppercase tracking-widest opacity-50">
+                        <span className="font-mono text-xs font-medium uppercase tracking-widest opacity-70">
                           2025–26
                         </span>
                       </div>
@@ -169,7 +168,7 @@ export default function Experience() {
                           <motion.span
                             key={tag}
                             whileHover={{ backgroundColor: "rgba(0,0,0,0.05)", borderColor: "rgba(0,0,0,0.2)" }}
-                            className="font-mono text-[10px] font-semibold bg-white border border-black/10 px-2 py-1 uppercase tracking-widest opacity-80 cursor-default transition-colors text-[#0A0A0A]"
+                            className="font-mono text-xs font-semibold bg-white border border-black/10 px-2 py-1 uppercase tracking-widest opacity-80 cursor-default transition-colors text-[#0A0A0A]"
                           >
                             {tag}
                           </motion.span>
@@ -181,7 +180,7 @@ export default function Experience() {
 
                 {/* Metrics */}
                 <div className="flex flex-col gap-4 border-t border-black/10 pt-8">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-widest opacity-50">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-widest opacity-70">
                     Mock Placements · 2026
                   </span>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -192,10 +191,10 @@ export default function Experience() {
                     ].map(({ value, label }) => (
                       <div
                         key={label}
-                        className="border border-black/10 bg-white hover:border-[var(--color-accent)] transition-colors group cursor-default p-6 rounded-sm flex flex-col items-center justify-center text-center"
+                        className="border border-black/10 bg-white hover:border-[var(--color-accent-ink)] transition-colors group cursor-default p-6 rounded-sm flex flex-col items-center justify-center text-center"
                       >
                         <AnimatedCounter from={0} to={value} />
-                        <span className="font-mono text-[10px] font-semibold opacity-60 uppercase tracking-wider mt-2 group-hover:text-[var(--color-accent)] transition-colors duration-300">
+                        <span className="font-mono text-xs font-semibold opacity-60 uppercase tracking-wider mt-2 group-hover:text-[var(--color-accent-ink)] transition-colors duration-150 ease-snap">
                           {label}
                         </span>
                       </div>
@@ -216,7 +215,7 @@ export default function Experience() {
                 Know-I, SVCE<br />
                 <span className="text-[17px] font-normal opacity-60 block mt-2 leading-snug">ML RESEARCH CLUB</span>
               </h3>
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest opacity-40 block mb-4">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest opacity-70 block mb-4">
                 AI · ML · Deep Learning · Computer Vision
               </span>
               <div className="flex flex-col gap-1 items-start mt-2">
@@ -244,7 +243,7 @@ export default function Experience() {
                   Sri Venkateswara College of Engineering
                 </span>
               </h3>
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest opacity-40 block mb-4">
+              <span className="font-mono text-xs font-semibold uppercase tracking-widest opacity-70 block mb-4">
                 Liaison · Coordination · Leadership
               </span>
               <div className="flex flex-col gap-1 items-start mt-2">

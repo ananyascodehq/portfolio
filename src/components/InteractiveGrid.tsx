@@ -27,7 +27,9 @@ export default function InteractiveGrid({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let visible = true;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = window.innerWidth;
     let height = window.innerHeight;
 
@@ -39,7 +41,7 @@ export default function InteractiveGrid({
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     window.addEventListener("resize", resize);
@@ -59,7 +61,7 @@ export default function InteractiveGrid({
     };
 
     window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseout", handleMouseLeave);
+    document.documentElement.addEventListener("mouseleave", handleMouseLeave);
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -101,15 +103,23 @@ export default function InteractiveGrid({
         }
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!reduced && visible) animationFrameId = requestAnimationFrame(render);
     };
+
+    const io = new IntersectionObserver(([entry]) => {
+      const wasVisible = visible;
+      visible = entry.isIntersecting;
+      if (visible && !wasVisible) render();
+    });
+    io.observe(canvas);
 
     render();
 
     return () => {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseout", handleMouseLeave);
+      document.documentElement.removeEventListener("mouseleave", handleMouseLeave);
+      io.disconnect();
       cancelAnimationFrame(animationFrameId);
     };
   }, [color, dotSize, spacing, mouseRadius]);

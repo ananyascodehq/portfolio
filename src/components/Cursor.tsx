@@ -1,66 +1,51 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export default function Cursor() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const ringX = useSpring(x, { stiffness: 300, damping: 30, mass: 0.6 });
+  const ringY = useSpring(y, { stiffness: 300, damping: 30, mass: 0.6 });
   const [isHovering, setIsHovering] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
-    
-    const checkMobile = window.matchMedia("(max-width: 768px)").matches;
-    setIsMobile(checkMobile);
-
-    if (checkMobile) return;
+    // Only for fine pointers; skip touch and reduced-motion users
+    const ok =
+      window.matchMedia("(pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!ok) return;
 
     const onMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      
-      const target = e.target as HTMLElement;
-      // Check if hovering over clickable elements
-      if (
-        target.tagName.toLowerCase() === 'a' ||
-        target.tagName.toLowerCase() === 'button' ||
-        target.closest('a') ||
-        target.closest('button') ||
-        target.getAttribute('data-cursor')
-      ) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
-      }
+      setEnabled(true);
+      x.set(e.clientX);
+      y.set(e.clientY);
+      const t = e.target as HTMLElement;
+      setIsHovering(!!(t.closest("a") || t.closest("button") || t.closest("[data-cursor]")));
     };
-
-    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMouseMove);
-  }, []);
+  }, [x, y]);
 
-  if (!isMounted || isMobile) return null;
+  if (!enabled) return null;
 
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 w-2 h-2 bg-[var(--color-accent)] rounded-full pointer-events-none z-[100] mix-blend-difference"
-        animate={{
-          x: position.x - 4,
-          y: position.y - 4,
-          scale: isHovering ? 0 : 1,
-        }}
-        transition={{ type: "tween", ease: "backOut", duration: 0.15 }}
+        aria-hidden="true"
+        className="fixed top-0 left-0 w-2 h-2 -ml-1 -mt-1 bg-[var(--color-accent)] rounded-full pointer-events-none z-[100] mix-blend-difference"
+        style={{ x, y }}
+        animate={{ scale: isHovering ? 0 : 1 }}
+        transition={{ duration: 0.15 }}
       />
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 border border-[var(--color-accent)] rounded-full pointer-events-none z-[99] mix-blend-difference"
-        animate={{
-          x: position.x - 16,
-          y: position.y - 16,
-          scale: isHovering ? 1.5 : 1,
-          opacity: isHovering ? 0.5 : 0.2,
-        }}
-        transition={{ type: "tween", ease: "easeOut", duration: 0.2 }}
+        aria-hidden="true"
+        className="fixed top-0 left-0 w-8 h-8 -ml-4 -mt-4 border border-[var(--color-accent)] rounded-full pointer-events-none z-[99] mix-blend-difference"
+        style={{ x: ringX, y: ringY }}
+        animate={{ scale: isHovering ? 1.5 : 1, opacity: isHovering ? 0.5 : 0.2 }}
+        transition={{ duration: 0.2 }}
       />
     </>
   );

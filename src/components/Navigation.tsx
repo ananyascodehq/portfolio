@@ -14,9 +14,9 @@ export default function Navigation() {
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
-    if (latest > previous && latest > 150 && !mobileOpen) {
+    if (latest - previous > 8 && latest > 150 && !mobileOpen) {
       setHidden(true);
-    } else {
+    } else if (previous - latest > 2 || latest <= 150) {
       setHidden(false);
     }
   });
@@ -51,28 +51,28 @@ export default function Navigation() {
           hidden: { y: "-100%", opacity: 0 },
         }}
         animate={hidden ? "hidden" : "visible"}
-        transition={{ duration: 0.35, ease: "easeInOut" }}
+        transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
         className="fixed top-6 left-0 right-0 z-50 flex justify-center px-6 pointer-events-none"
       >
-        <div className="flex items-center justify-between bg-[#0A0A0A]/40 backdrop-blur-md border border-white/10 rounded-full px-6 py-3 pointer-events-auto shadow-2xl w-full max-w-3xl">
+        <div className="flex items-center justify-between bg-[#0A0A0A]/90 backdrop-blur-md border border-white/10 rounded-full px-6 py-3 pointer-events-auto shadow-2xl w-full max-w-3xl">
           {/* Logo */}
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 border border-white/20 rounded-full flex items-center justify-center">
-              <div className="w-2 h-2 bg-[var(--color-accent)] rounded-full animate-pulse" />
+              <div className="w-2 h-2 bg-[var(--color-accent)] rounded-full" />
             </div>
-            <span className="font-sans font-bold text-[#EDEDED] tracking-tight">ANANYA</span>
+            <a href="#top" className="font-sans font-bold text-[#EDEDED] tracking-tight">ANANYA</a>
           </div>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-6 text-[11px] font-mono tracking-widest uppercase">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-6 text-xs font-mono tracking-widest uppercase text-[#EDEDED]">
             {NAV_LINKS.map(({ href, label, id }) => (
               <Link
                 key={id}
                 href={href}
-                className={`transition-all duration-300 ${
+                className={`transition-[background-color,color,transform] duration-200 ease-snap active:scale-[0.97] ${
                   activeSection === id
                     ? "text-[var(--color-accent)] opacity-100"
-                    : "opacity-50 hover:opacity-100 hover:text-[var(--color-accent)]"
+                    : "opacity-80 hover:opacity-100 hover:text-[var(--color-accent)]"
                 }`}
               >
                 {label}
@@ -84,16 +84,16 @@ export default function Navigation() {
           <div className="flex items-center gap-3">
             <a
               href="mailto:ananyakannan1502@gmail.com"
-              className="hidden md:flex group items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#EDEDED] hover:text-[var(--color-accent)] transition-colors duration-300"
+              className="hidden md:flex group items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#EDEDED] hover:text-[var(--color-accent)] transition-colors duration-150 ease-snap"
             >
               Contact
-              <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+              <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 ease-snap" />
             </a>
 
             {/* Hamburger — mobile only */}
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden flex items-center justify-center w-8 h-8 text-[#EDEDED] hover:text-[var(--color-accent)] transition-colors duration-200"
+              className="md:hidden flex items-center justify-center w-8 h-8 text-[#EDEDED] hover:text-[var(--color-accent)] transition-colors duration-150 ease-snap"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -119,12 +119,12 @@ export default function Navigation() {
                   key={id}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.06, duration: 0.3 }}
+                  transition={{ delay: i * 0.04, duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
                 >
                   <Link
                     href={href}
                     onClick={() => setMobileOpen(false)}
-                    className={`block font-sans font-bold text-4xl tracking-tight py-3 border-b border-white/10 transition-colors duration-200 ${
+                    className={`block font-sans font-bold text-4xl tracking-tight py-3 border-b border-white/10 transition-colors duration-150 ease-snap ${
                       activeSection === id ? "text-[var(--color-accent)]" : "text-[#EDEDED] hover:text-[var(--color-accent)]"
                     }`}
                   >

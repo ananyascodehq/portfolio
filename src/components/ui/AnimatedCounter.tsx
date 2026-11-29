@@ -30,7 +30,7 @@ export default function AnimatedCounter({ from, to }: AnimatedCounterProps) {
   return (
     <span
       ref={nodeRef}
-      className="text-[40px] font-bold font-sans mb-1 leading-none group-hover:text-[var(--color-accent)] transition-colors duration-300"
+      className="text-[40px] font-bold font-sans mb-1 leading-none group-hover:text-[var(--color-accent)] transition-colors duration-150 ease-snap"
     >
       {from}+
     </span>

@@ -15,7 +15,6 @@ export default function Internships() {
         transition={{ duration: 0.6 }}
       >
         <SectionHeader 
-          pillText="EXPERIENCE.INDUSTRY"
           title={<>Industry Exposure<span className="text-[var(--color-accent)]">.</span></>}
           theme="dark"
           size="md"
@@ -27,10 +26,10 @@ export default function Internships() {
           </p>
           <a 
             href="mailto:ananyakannan1502@gmail.com" 
-            className="group flex items-center gap-2 text-[var(--color-accent)] font-mono text-xs font-bold uppercase tracking-widest bg-[var(--color-accent)]/10 px-4 py-2 rounded-full border border-[var(--color-accent)]/20 w-fit hover:bg-[var(--color-accent)]/20 transition-colors"
+            className="group flex items-center gap-2 text-[var(--color-accent)] font-mono text-xs font-bold uppercase tracking-widest bg-[var(--color-accent)]/10 px-4 py-2 rounded-full border border-[var(--color-accent)]/20 w-fit hover:bg-[var(--color-accent)]/20 active:scale-[0.97] transition-[background-color,transform] duration-150 ease-snap"
           >
-            <span className="animate-pulse">●</span> ACTIVELY SEEKING SOFTWARE ENGINEERING / ML INTERNSHIPS
-            <span className="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+            ACTIVELY SEEKING SOFTWARE ENGINEERING / ML INTERNSHIPS
+            <span className="ml-1 group-hover:translate-x-1 transition-transform duration-200 ease-snap">→</span>
           </a>
         </div>
       </motion.div>
@@ -51,13 +50,13 @@ export default function Internships() {
               <h3 className="font-sans font-bold text-2xl md:text-3xl tracking-tight text-white">
                 {internship.company}
               </h3>
-              <span className="font-mono text-xs uppercase tracking-widest opacity-50 mt-1 md:mt-0">
+              <span className="font-mono text-xs uppercase tracking-widest opacity-70 mt-1 md:mt-0">
                 {internship.duration}
               </span>
             </div>
             
             <div className="flex flex-col gap-2 mb-4">
-              <span className="font-mono text-[10px] uppercase tracking-widest opacity-50">
+              <span className="font-mono text-xs uppercase tracking-widest opacity-70">
                 {"status" in internship ? internship.status : "COMPLETED · 2026"}
                 {"client" in internship && <> · CLIENT: {internship.client}</>}
               </span>
@@ -69,7 +68,7 @@ export default function Internships() {
             <ul className="flex flex-col gap-3">
               {internship.bullets.map((bullet, i) => (
                 <li key={i} className="font-sans text-sm md:text-base opacity-70 leading-relaxed max-w-3xl flex items-start gap-3">
-                  <span className="text-[var(--color-accent)] opacity-80 mt-1">▹</span>
+                  <span aria-hidden="true" className="text-[var(--color-accent)] mt-1">▹</span>
                   <span>{bullet}</span>
                 </li>
               ))}

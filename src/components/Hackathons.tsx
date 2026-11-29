@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useCallback } from "react";
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import SectionHeader from "./ui/SectionHeader";
 import { hackathons } from "../data/portfolio";
@@ -9,18 +9,6 @@ const CARD_WIDTH = 400 + 24; // card width + gap-6
 
 export default function Hackathons() {
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  // Convert vertical mouse-wheel delta → horizontal scroll
-  const handleWheel = useCallback((e: React.WheelEvent) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    // Only hijack if there's horizontal overflow to consume
-    const canScrollLeft  = el.scrollLeft > 0;
-    const canScrollRight = el.scrollLeft < el.scrollWidth - el.clientWidth;
-    if ((e.deltaY < 0 && !canScrollLeft) || (e.deltaY > 0 && !canScrollRight)) return;
-    e.preventDefault();
-    el.scrollLeft += e.deltaY;
-  }, []);
 
   const scrollBy = (dir: 1 | -1) => {
     scrollRef.current?.scrollBy({ left: dir * CARD_WIDTH, behavior: "smooth" });
@@ -36,7 +24,6 @@ export default function Hackathons() {
         {/* Header row + arrow buttons */}
         <div className="flex items-end justify-between mb-12">
           <SectionHeader
-            pillText="COMPETITIVE.RECORDS"
             title={
               <>
                 Hackathons & <br />
@@ -51,21 +38,21 @@ export default function Hackathons() {
 
           {/* Scroll hint + arrows */}
           <div className="hidden md:flex flex-col items-end gap-3 shrink-0 pb-1">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-white/30">
+            <span className="font-mono text-xs uppercase tracking-widest text-white/60">
               scroll to explore
             </span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => scrollBy(-1)}
                 aria-label="Previous"
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-white/10 text-white/40 hover:text-white hover:border-white/30 transition-all duration-200"
+                className="flex items-center justify-center w-9 h-9 rounded-full border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-[color,border-color,transform] duration-150 ease-snap active:scale-[0.97]"
               >
                 ←
               </button>
               <button
                 onClick={() => scrollBy(1)}
                 aria-label="Next"
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-white/10 text-white/40 hover:text-white hover:border-white/30 transition-all duration-200"
+                className="flex items-center justify-center w-9 h-9 rounded-full border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-[color,border-color,transform] duration-150 ease-snap active:scale-[0.97]"
               >
                 →
               </button>
@@ -76,7 +63,9 @@ export default function Hackathons() {
         {/* Scroll track — bleeds off the right edge */}
         <div
           ref={scrollRef}
-          onWheel={handleWheel}
+          tabIndex={0}
+          role="region"
+          aria-label="Hackathons and competitions, scrollable"
           className="hide-scrollbar overflow-x-auto flex gap-6 pb-4 -mr-6 md:-mr-12"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
@@ -86,8 +75,8 @@ export default function Hackathons() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="shrink-0 w-[85vw] md:w-[400px] flex flex-col bg-white/5 border border-white/10 p-8 group hover:border-white/20 transition-all duration-300 cursor-default"
+              transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+              className="shrink-0 w-[85vw] md:w-[400px] flex flex-col bg-white/5 border border-white/10 p-8 group hover:border-white/20 transition-[border-color,background-color] duration-200 ease-snap cursor-default"
             >
               <div className="flex flex-col h-full">
                 <span className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
@@ -114,7 +103,7 @@ export default function Hackathons() {
                     {hackathon.architecture.map((tech) => (
                       <span
                         key={tech}
-                        className="font-mono text-[10px] font-semibold bg-white/5 border border-white/10 text-[#EDEDED]/70 px-2 py-1 uppercase tracking-widest"
+                        className="font-mono text-xs font-semibold bg-white/5 border border-white/10 text-[#EDEDED]/70 px-2 py-1 uppercase tracking-widest"
                       >
                         {tech}
                       </span>
@@ -130,7 +119,7 @@ export default function Hackathons() {
         </div>
 
         {/* Mobile scroll hint */}
-        <p className="md:hidden font-mono text-[10px] uppercase tracking-widest text-white/30 mt-4">
+        <p className="md:hidden font-mono text-xs uppercase tracking-widest text-white/60 mt-4">
           ← swipe to explore →
         </p>
 

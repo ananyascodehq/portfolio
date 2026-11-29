@@ -30,8 +30,7 @@ export default async function Projects() {
         title: item.title,
         description: item.description,
         architecture: item.architecture, 
-        link: repoData?.html_url || "#",
-        githubUrl: repoData?.html_url || "#",
+        githubUrl: repoData?.html_url || `https://github.com/ananyascodehq/${item.repo}`,
         demoUrl: repoData?.homepage || undefined,
       };
     })
@@ -42,11 +41,10 @@ export default async function Projects() {
       <div className="max-w-7xl mx-auto flex flex-col items-start mb-10 px-6 md:px-12">
         
         <SectionHeader 
-          pillText="SYSTEM.ARCHIVES"
           title={
             <>
               Architecting systems, <br />
-              <span className="font-serif italic font-normal text-[var(--color-accent)]">beyond</span> the prototype.
+              <span className="font-serif italic font-normal text-[var(--color-accent-ink)]">beyond</span> the prototype.
             </>
           }
           theme="light"
@@ -63,7 +61,6 @@ export default async function Projects() {
             title={project.title}
             description={project.description}
             architecture={project.architecture}
-            link={project.link}
             githubUrl={project.githubUrl}
             demoUrl={project.demoUrl}
           />
@@ -81,10 +78,10 @@ export default async function Projects() {
           href="https://github.com/ananyascodehq" 
           target="_blank" 
           rel="noreferrer"
-          className="group flex items-center gap-2 px-6 py-3 border border-[#0A0A0A]/20 rounded-full font-mono text-sm uppercase tracking-widest hover:bg-[#0A0A0A] hover:text-[#FAFAFA] transition-all duration-300 bg-[#FAFAFA] relative z-10"
+          className="group flex items-center gap-2 px-6 py-3 border border-[#0A0A0A]/20 rounded-full font-mono text-sm uppercase tracking-widest hover:bg-[#0A0A0A] hover:text-[#FAFAFA] transition-[background-color,color,transform] duration-200 ease-snap active:scale-[0.97] bg-[#FAFAFA] relative z-10"
         >
           View More on GitHub
-          <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+          <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 ease-snap" />
         </a>
       </div>
     </section>
