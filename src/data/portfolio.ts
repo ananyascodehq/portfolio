@@ -24,6 +24,19 @@ export const flagshipRepos = [
 
 export const internships = [
   {
+    id: "hcltech",
+    company: "HCLTech",
+    client: "Citi",
+    role: "Intern",
+    duration: "Nov 2026 – Present",
+    status: "IN PROGRESS · 2026",
+    bullets: [
+      "Building an AI Financial Assistant for Citi in a three-person team: a chatbot that answers questions about a user's own expenses and general personal-finance questions.",
+      "Designing the LangGraph workflow: the team's expense-analysis functions are wrapped as tools so the model explains real numbers instead of guessing them, and a router sends each question to the expense tools or the finance knowledge base.",
+      "Building the knowledge base as RAG over finance documents with Chroma and nomic-embed-text, with models running locally through Ollama."
+    ]
+  },
+  {
     id: "future-interns",
     company: "Future Interns",
     role: "Machine Learning Intern",

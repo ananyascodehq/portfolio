@@ -57,7 +57,10 @@ export default function Internships() {
             </div>
             
             <div className="flex flex-col gap-2 mb-4">
-              <span className="font-mono text-[10px] uppercase tracking-widest opacity-50">COMPLETED · 2026</span>
+              <span className="font-mono text-[10px] uppercase tracking-widest opacity-50">
+                {"status" in internship ? internship.status : "COMPLETED · 2026"}
+                {"client" in internship && <> · CLIENT: {internship.client}</>}
+              </span>
               <div className="inline-flex items-center justify-center font-mono text-xs font-bold uppercase tracking-widest bg-white/10 text-white px-3 py-1.5 rounded-sm w-fit">
                 {internship.role}
               </div>
