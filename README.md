@@ -24,7 +24,7 @@ Personal portfolio website built with Next.js 16, showcasing projects, internshi
 
 - **Hero** — Interactive dot-grid background, availability status, CTAs
 - **Work** — Flagship projects with live GitHub data (star count, homepage) via GitHub API, revalidated every hour
-- **Internships** — ML internship timeline (Future Interns, 3Skill)
+- **Internships** — Internship timeline (HCLTech, Future Interns, 3Skill)
 - **Leadership & Impact** — FORESE Executive Director timeline with animated scroll progress, Know-I Marketing, Class Representative
 - **Hackathons** — Horizontal scroll carousel (SIH 2026, Blueprints 2026, HEATCODE 2025, A December of Algorithms 2025)
 
