@@ -2,7 +2,7 @@
 
 Personal portfolio website built with Next.js 16, showcasing projects, internships, leadership roles, and hackathon participation.
 
-**Live:** [ananyakannan.dev](https://ananyakannan.dev)
+**Live:** [ananyakannan.vercel.app](https://ananyakannan.vercel.app)
 
 ---
 

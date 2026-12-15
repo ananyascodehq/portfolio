@@ -20,7 +20,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ananyakannan.dev"),
+  metadataBase: new URL("https://ananyakannan.vercel.app"),
   title: "Ananya Kannan — Software & ML",
   description:
     "Portfolio of Ananya Kannan — Computer Science student building software, AI systems, and technical experiments. Specializing in Full-Stack Development and Machine Learning.",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ananyakannan.dev",
+    url: "https://ananyakannan.vercel.app",
     title: "Ananya Kannan — Software & ML",
     description:
       "Computer Science student building software, AI systems, and technical experiments. Specializing in Full-Stack Development and Machine Learning.",
