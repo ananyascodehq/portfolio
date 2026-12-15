@@ -17,8 +17,8 @@ export const flagshipRepos = [
     id: "03",
     repo: "attendance-tracker",
     title: "Campus Attendance Tracker",
-    description: "Cloud-synced attendance platform for college students, reducing onboarding from 15 minutes to 30 seconds via shareable timetable templates and real-time sync.",
-    architecture: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL"]
+    description: "Cloud-synced attendance platform cutting onboarding from 15 minutes to 30 seconds via shareable timetable templates; 7-table PostgreSQL schema with RLS for multi-tenant isolation and Google OAuth domain restriction with HTTP-only cookie sessions.",
+    architecture: ["Next.js", "TypeScript", "Supabase", "Tailwind", "PostgreSQL"]
   }
 ];
 
@@ -31,9 +31,9 @@ export const internships = [
     duration: "Nov 2026 – Present",
     status: "IN PROGRESS · 2026",
     bullets: [
-      "Building an AI Financial Assistant for Citi in a three-person team: a chatbot that answers questions about a user's own expenses and general personal-finance questions.",
+      "Building an AI Financial Assistant for Citi in a three-person team on a local Qwen3 8B model via Ollama: a chatbot that answers questions about a user's own expenses and general personal-finance questions.",
       "Designing the LangGraph workflow: the team's expense-analysis functions are wrapped as tools so the model explains real numbers instead of guessing them, and a router sends each question to the expense tools or the finance knowledge base.",
-      "Building the knowledge base as RAG over finance documents with Chroma and nomic-embed-text, with models running locally through Ollama."
+      "Building the knowledge base as RAG over finance documents with Chroma and nomic-embed-text, with tool calling and a query router between expense analysis and retrieval."
     ]
   },
   {
