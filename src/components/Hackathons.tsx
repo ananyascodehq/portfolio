@@ -17,7 +17,7 @@ export default function Hackathons() {
   return (
     <section
       id="hackathons"
-      className="pt-16 pb-24 w-full bg-[#0A0A0A] text-[#EDEDED] border-t border-white/10 relative z-20 overflow-hidden"
+      className="pt-16 pb-24 w-full bg-[#0A0A0A] text-[#EDEDED] relative z-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 

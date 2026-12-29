@@ -65,7 +65,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="py-16 md:py-24 px-6 md:px-12 w-full bg-[#F5F4EF] text-[#0A0A0A] border-t border-black/10 relative z-20"
+      className="py-16 md:py-24 px-6 md:px-12 w-full bg-[#F5F4EF] text-[#0A0A0A] relative z-20"
     >
       <div className="max-w-7xl mx-auto flex flex-col items-start mb-12">
         <SectionHeader

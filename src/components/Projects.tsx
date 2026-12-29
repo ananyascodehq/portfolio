@@ -37,7 +37,7 @@ export default async function Projects() {
   );
 
   return (
-    <section id="work" className="pt-16 md:pt-24 pb-0 w-full bg-[#FAFAFA] text-[#0A0A0A] border-t border-[#E5E5E5] relative z-20 overflow-hidden">
+    <section id="work" className="pt-16 md:pt-24 pb-0 w-full bg-[#FAFAFA] text-[#0A0A0A] relative z-20 overflow-hidden">
       <div className="max-w-7xl mx-auto flex flex-col items-start mb-10 px-6 md:px-12">
         
         <SectionHeader 
@@ -68,12 +68,6 @@ export default async function Projects() {
       </div>
 
       <div className="w-full flex flex-col items-center justify-center mt-20 pt-10 pb-16 relative">
-        {/* Subtle technical background grid just for this transition area */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(10,10,10,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,10,0.03)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:linear-gradient(to_bottom,transparent,white)] pointer-events-none" />
-        
-        {/* Vertical connector line */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 bottom-0 w-[1px] bg-gradient-to-b from-[#0A0A0A]/20 to-transparent pointer-events-none" />
-
         <a 
           href="https://github.com/ananyascodehq" 
           target="_blank" 
