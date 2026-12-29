@@ -10,7 +10,7 @@ export const flagshipRepos = [
     id: "02",
     repo: "chennai-weather-prediction",
     title: "Chennai Weather Prediction System",
-    description: "Built an ensemble-based ML model to forecast hourly Sunday weather for Chennai; achieved Top 12 ranking in competition.",
+    description: "Built an ensemble-based ML model to forecast hourly Sunday weather for Chennai (FODSE SVCE ML competition).",
     architecture: ["XGBoost", "LightGBM", "Python"]
   },
   {
@@ -28,22 +28,22 @@ export const internships = [
     company: "HCLTech",
     client: "Citi",
     role: "Intern",
-    duration: "Nov 2026 – Present",
-    status: "IN PROGRESS · 2026",
+    duration: "Nov 2026 – Dec 2026",
+    status: "COMPLETED · 2026",
     bullets: [
-      "Building an AI Financial Assistant for Citi in a three-person team on a local Qwen3 8B model via Ollama: a chatbot that answers questions about a user's own expenses and general personal-finance questions.",
-      "Designing the LangGraph workflow: the team's expense-analysis functions are wrapped as tools so the model explains real numbers instead of guessing them, and a router sends each question to the expense tools or the finance knowledge base.",
-      "Building the knowledge base as RAG over finance documents with Chroma and nomic-embed-text, with tool calling and a query router between expense analysis and retrieval."
+      "Built an AI Financial Assistant for Citi in a three-person team, on a Groq-hosted LLM with local Qwen3 8B via Ollama as fallback. I built the chatbot, which answers questions about a user's own expenses and general personal finance, plus its API and the React interface.",
+      "Designed the LangGraph workflow: the team's expense-analysis functions are wrapped as tools so the model explains real numbers instead of guessing them, and a router sends each question to the expense tools or the finance knowledge base.",
+      "Built the knowledge base as RAG over 12 finance documents with Chroma and nomic-embed-text, with tool calling and a query router between expense analysis and retrieval.",
+      "Built the FastAPI endpoints and React interface for chat, CSV upload and the dashboard; wrote 66 automated tests."
     ]
   },
   {
     id: "future-interns",
     company: "Future Interns",
     role: "Machine Learning Intern",
-    duration: "1 Month",
+    duration: "Dec 2025 (1 Month)",
     bullets: [
-      "Built multiple end-to-end ML pipelines — Customer Churn Prediction Web App, Sales Forecasting system, and a Customer Support Semantic Chat-bot.",
-      "Covered full project life-cycle: dataset preprocessing, model building, evaluation, deployment integration, and usability improvements."
+      "Built ML pipelines for customer churn prediction, sales forecasting and a customer support chatbot."
     ]
   },
   {

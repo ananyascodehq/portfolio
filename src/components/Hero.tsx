@@ -34,7 +34,7 @@ export default function Hero() {
           transition={{ duration: 0.45, ease: EASE, delay: 0.1 }}
         >
           <p className="font-sans text-xl md:text-2xl leading-snug tracking-tight text-[#EDEDED]/80 text-pretty">
-            Intern at HCLTech building a RAG-based financial assistant with LangGraph and a local LLM. Presented a live stock anomaly detector at SVCE Research Day.
+            Interned at HCLTech, building the RAG-based chatbot for a financial assistant with LangGraph. Presented a live stock anomaly detector at SVCE Research Day.
             Run the placement-prep operation for 900+ students.
           </p>
 

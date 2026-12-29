@@ -6,19 +6,20 @@
 
 ## SUMMARY
 
-Third-year Computer Science student with hands-on experience building and deploying end-to-end ML systems. Currently an Intern at HCLTech, building a RAG-based financial assistant chatbot with LangGraph and a local LLM. Designed a real-time ensemble anomaly detection pipeline presented at SVCE Student Research Day 2026, and delivered internship ML projects across forecasting, NLP, and classification.
+Third-year Computer Science student with hands-on experience building and deploying end-to-end ML systems. Interned at HCLTech, where I built the RAG-based chatbot for a personal finance assistant with LangGraph. Designed a real-time ensemble anomaly detection pipeline presented at SVCE Student Research Day 2026, and delivered internship ML projects across forecasting, NLP, and classification.
 
 ## INTERNSHIP EXPERIENCE
 
-### Intern | HCLTech | Nov 2026 – Present
+### Intern | HCLTech | Nov 2026 – Dec 2026
 
-* Building an AI Financial Assistant chatbot with LangGraph and LangChain on a local Qwen3 8B model via Ollama.
-* Developing a RAG pipeline over finance documents with nomic-embed-text embeddings and Chroma vector search.
-* Implementing tool calling and a query router routing expense questions to analysis tools and finance questions to retrieval.
+* Built an AI Financial Assistant chatbot with LangGraph on a Groq-hosted LLM, with local Qwen3 8B as fallback.
+* Developed a RAG pipeline over 12 finance documents with nomic-embed-text embeddings and Chroma vector search.
+* Implemented tool calling and a query router routing expense questions to analysis tools and finance questions to retrieval.
+* Built the FastAPI endpoints and React interface for chat, CSV upload and the dashboard; wrote 66 automated tests.
 
-### Machine Learning Intern | Future Interns | 1 Month
+### Machine Learning Intern | Future Interns | Dec 2025 (1 Month)
 
-* Built multiple end-to-end ML pipelines: Customer Churn Prediction, Sales Forecasting, and a Customer Support Semantic Chatbot.
+* Built ML pipelines for customer churn prediction, sales forecasting and a customer support chatbot.
 
 ## PROJECTS
 
@@ -30,7 +31,7 @@ Third-year Computer Science student with hands-on experience building and deploy
 
 ### Chennai Weather Prediction System | Python, Scikit-learn, XGBoost, LightGBM
 
-* Built an ensemble-based ML model to forecast hourly Sunday weather for Chennai; achieved Top 12 ranking in competition.
+* Built an ensemble-based ML model to forecast hourly Sunday weather for Chennai (FODSE SVCE ML competition).
 
 ### Campus Attendance Tracker | Next.js 16, TypeScript, Supabase, Tailwind, React Hook Form
 
@@ -58,7 +59,7 @@ Third-year Computer Science student with hands-on experience building and deploy
 
 **Graduation:** 2028
 
-**Sri Venkateswara College of Engineering | Chennai** | CGPA: 8.5 / 10 (till 4th semester)
+**Sri Venkateswara College of Engineering | Chennai** | CGPA: 8.5 / 10 (till 5th semester)
 
 **Certifications:** Oracle Cloud Infrastructure AI Foundations Associate (Oracle University) | Claude Code in Action (Anthropic)
 
