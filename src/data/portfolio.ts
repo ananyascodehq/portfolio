@@ -42,6 +42,7 @@ export const internships = [
     company: "Future Interns",
     role: "Machine Learning Intern",
     duration: "Dec 2025 (1 Month)",
+    status: "COMPLETED · 2025",
     bullets: [
       "Built ML pipelines for customer churn prediction, sales forecasting and a customer support chatbot."
     ]
@@ -50,7 +51,8 @@ export const internships = [
     id: "3skill",
     company: "3Skill",
     role: "Machine Learning Intern",
-    duration: "2 Months",
+    duration: "Nov 2025 – Dec 2025",
+    status: "COMPLETED · 2025",
     bullets: [
       "Developed an end-to-end Wine Quality Prediction system using Python, Pandas, and Scikit-learn.",
       "Implemented data preprocessing, feature engineering, model training, hyperparameter tuning, and evaluation to predict wine quality from physicochemical attributes."

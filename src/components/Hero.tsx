@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import InteractiveGrid from "./InteractiveGrid";
+import DotField from "./reactbits/DotField";
+import HeroBadge from "./HeroBadge";
 import { ArrowUpRight } from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -12,9 +13,19 @@ export default function Hero() {
       id="top"
       className="relative pt-32 pb-20 px-6 md:px-12 w-full flex items-center bg-[#0A0A0A] text-[#EDEDED] overflow-hidden min-h-[85vh]"
     >
-      <InteractiveGrid color="rgba(237,237,237,0.15)" />
+      <div className="absolute inset-0 pointer-events-none">
+        <DotField
+          dotSpacing={19}
+          gradientFrom="#EDEDED"
+          gradientTo="#EDEDED"
+          glowColor="#FFFFFF"
+          baseOpacity={0.28}
+          holdToZoom={false}
+        />
+      </div>
+      <HeroBadge />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col items-start gap-10">
+      <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col items-start gap-10 pointer-events-none *:pointer-events-auto">
         {/* Name lockup: heavy sans against light italic serif */}
         <motion.h1
           className="font-sans font-bold leading-[0.85] tracking-tighter text-7xl md:text-9xl lg:text-[10rem]"
@@ -38,7 +49,7 @@ export default function Hero() {
             Run the placement-prep operation for 900+ students.
           </p>
 
-          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
+          <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-[#EDEDED]/70">
             <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse" aria-hidden="true" />
             Looking for software engineering and ML internships
           </p>
@@ -46,7 +57,7 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 font-mono text-xs font-bold tracking-widest uppercase">
             <a
               href="mailto:ananyakannan1502@gmail.com"
-              className="group flex items-center gap-2 px-7 py-4 bg-[var(--color-accent)] text-[#0A0A0A] rounded-full hover:bg-[#FAFAFA] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-snap"
+              className="group flex items-center gap-2 px-7 py-4 bg-[#FAFAFA] text-[#0A0A0A] rounded-full hover:bg-[#D4D4D4] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-snap"
             >
               Get in touch
               <ArrowUpRight size={14} aria-hidden="true" className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 ease-snap" />

@@ -72,3 +72,17 @@ html, body {
 }
 
 section[id] { scroll-margin-top: 4rem; }
+
+/* Profile folder: cards tuck into the folder, then fan out (rows on phones) */
+.folder-card {
+  transform: translate(calc(-50% + var(--k) * 34px), calc(var(--y) * 0.6 - 72px)) rotate(calc(var(--k) * 6deg)) scale(0.86);
+  transition: transform 450ms var(--ease-snap) calc(var(--i) * 35ms);
+}
+[data-open="true"] .folder-card {
+  transform: translate(calc(-50% + var(--mx)), calc(-190px + var(--my))) rotate(calc(var(--r) * 0.3));
+}
+@media (min-width: 768px) {
+  [data-open="true"] .folder-card {
+    transform: translate(calc(-50% + var(--k) * clamp(122px, 16vw, 204px)), calc(-236px + var(--y))) rotate(var(--r));
+  }
+}

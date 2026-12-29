@@ -3,6 +3,7 @@ import Projects from "@/components/Projects";
 import Internships from "@/components/Internships";
 import Experience from "@/components/Experience";
 import Hackathons from "@/components/Hackathons";
+import Profiles from "@/components/Profiles";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Internships />
       <Experience />
       <Hackathons />
+      <Profiles />
 
       <footer id="about" className="py-12 px-6 md:px-12 w-full bg-[#0A0A0A] text-[#EDEDED] border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
