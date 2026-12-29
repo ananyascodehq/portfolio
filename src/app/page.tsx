@@ -8,7 +8,7 @@ import Profiles from "@/components/Profiles";
 
 const BLACK = "#0A0A0A";
 const WHITE = "#FAFAFA";
-const CREAM = "#F5F4EF";
+const GREY = "#F4F4F4";
 
 export default function Home() {
   return (
@@ -18,9 +18,9 @@ export default function Home() {
       <Projects />
       <DotTransition from={WHITE} to={BLACK} />
       <Internships />
-      <DotTransition from={BLACK} to={CREAM} />
+      <DotTransition from={BLACK} to={GREY} />
       <Experience />
-      <DotTransition from={CREAM} to={BLACK} />
+      <DotTransition from={GREY} to={BLACK} />
       <Hackathons />
       <DotTransition from={BLACK} to={WHITE} />
       <Profiles />
@@ -28,14 +28,14 @@ export default function Home() {
 
       <footer id="about" className="py-12 px-6 md:px-12 w-full bg-[#0A0A0A] text-[#EDEDED]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-          <div className="font-mono text-xs opacity-50 uppercase tracking-widest">
+          <div className="text-sm opacity-60">
             © {new Date().getFullYear()} Ananya Kannan
           </div>
-          <div className="flex gap-8 font-mono text-xs uppercase tracking-widest">
-            <a href="https://github.com/ananyascodehq" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-accent)] transition-colors" data-cursor="↗">GitHub</a>
-            <a href="https://linkedin.com/in/ananyakannan07" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-accent)] transition-colors" data-cursor="↗">LinkedIn</a>
-            <a href="https://leetcode.com/u/ananyakannan/" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--color-accent)] transition-colors" data-cursor="↗">LeetCode</a>
-            <a href="mailto:ananyakannan1502@gmail.com" className="hover:text-[var(--color-accent)] transition-colors" data-cursor="↗">Email</a>
+          <div className="flex flex-wrap gap-x-8 gap-y-7 text-sm">
+            <a href="https://github.com/ananyascodehq" target="_blank" rel="noopener noreferrer" className="tap hover:text-[var(--color-accent)] transition-colors">GitHub</a>
+            <a href="https://linkedin.com/in/ananyakannan07" target="_blank" rel="noopener noreferrer" className="tap hover:text-[var(--color-accent)] transition-colors">LinkedIn</a>
+            <a href="https://leetcode.com/u/ananyakannan/" target="_blank" rel="noopener noreferrer" className="tap hover:text-[var(--color-accent)] transition-colors">LeetCode</a>
+            <a href="mailto:ananyakannan1502@gmail.com" className="tap hover:text-[var(--color-accent)] transition-colors">Email</a>
           </div>
         </div>
       </footer>

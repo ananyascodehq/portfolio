@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -11,6 +11,7 @@ export default function Navigation() {
   const [hidden, setHidden] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -37,10 +38,23 @@ export default function Navigation() {
     return () => observer.disconnect();
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // While the mobile menu is open: lock the page behind it, and let Escape close it
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!mobileOpen) return;
+    const main = document.querySelector("main");
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMobileOpen(false);
+      menuButton.current?.focus();
+    };
+    document.body.style.overflow = "hidden";
+    main?.toggleAttribute("inert", true);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      main?.toggleAttribute("inert", false);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [mobileOpen]);
 
   return (
@@ -60,16 +74,16 @@ export default function Navigation() {
             <div className="w-6 h-6 border border-white/20 rounded-full flex items-center justify-center">
               <div className="w-2 h-2 bg-[var(--color-accent)] rounded-full" />
             </div>
-            <a href="#top" className="font-sans font-bold text-[#EDEDED] tracking-tight">ANANYA</a>
+            <Link href="/#top" className="tap font-sans font-bold text-[#EDEDED] tracking-tight">ANANYA</Link>
           </div>
 
           {/* Desktop nav */}
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-6 text-xs font-mono tracking-widest uppercase text-[#EDEDED]">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-6 text-sm text-[#EDEDED]">
             {NAV_LINKS.map(({ href, label, id }) => (
               <Link
                 key={id}
                 href={href}
-                className={`transition-[background-color,color,transform] duration-200 ease-snap active:scale-[0.97] ${
+                className={`tap transition-[background-color,color,transform] duration-200 ease-snap active:scale-[0.97] ${
                   activeSection === id
                     ? "text-[var(--color-accent)] opacity-100"
                     : "opacity-80 hover:opacity-100 hover:text-[var(--color-accent)]"
@@ -84,7 +98,7 @@ export default function Navigation() {
           <div className="flex items-center gap-3">
             <a
               href="mailto:ananyakannan1502@gmail.com"
-              className="hidden md:flex group items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#EDEDED] hover:text-[var(--color-accent)] transition-colors duration-150 ease-snap"
+              className="tap hidden md:flex group items-center gap-2 text-sm text-[#EDEDED] hover:text-[var(--color-accent)] transition-colors duration-150 ease-snap"
             >
               Contact
               <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 ease-snap" />
@@ -92,8 +106,10 @@ export default function Navigation() {
 
             {/* Hamburger — mobile only */}
             <button
+              ref={menuButton}
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden flex items-center justify-center w-8 h-8 text-[#EDEDED] hover:text-[var(--color-accent)] transition-colors duration-150 ease-snap"
+              className="relative after:absolute after:-inset-1.5 md:hidden flex items-center justify-center w-8 h-8 text-[#EDEDED] hover:text-[var(--color-accent)] transition-colors duration-150 ease-snap"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -110,7 +126,7 @@ export default function Navigation() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
             className="fixed inset-0 z-40 flex flex-col bg-[#0A0A0A]/95 backdrop-blur-xl px-8 pt-32 pb-12"
           >
             <nav className="flex flex-col gap-2 flex-grow">
@@ -138,8 +154,8 @@ export default function Navigation() {
               href="mailto:ananyakannan1502@gmail.com"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="flex items-center gap-2 font-mono text-sm uppercase tracking-widest text-[#EDEDED]/60 hover:text-[var(--color-accent)] transition-colors mt-8"
+              transition={{ delay: 0.16, duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
+              className="flex items-center gap-2 tap text-base text-[#EDEDED]/70 hover:text-[var(--color-accent)] transition-colors mt-8"
             >
               ananyakannan1502@gmail.com
               <ArrowUpRight size={14} />

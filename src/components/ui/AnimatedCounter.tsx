@@ -16,7 +16,7 @@ export default function AnimatedCounter({ from, to }: AnimatedCounterProps) {
     if (isInView && nodeRef.current) {
       const controls = animate(from, to, {
         duration: 0.8,
-        ease: "easeOut",
+        ease: [0.23, 1, 0.32, 1],
         onUpdate(value) {
           if (nodeRef.current) {
             nodeRef.current.textContent = Math.round(value).toString() + "+";
@@ -30,7 +30,7 @@ export default function AnimatedCounter({ from, to }: AnimatedCounterProps) {
   return (
     <span
       ref={nodeRef}
-      className="text-[40px] font-bold font-sans mb-1 leading-none group-hover:text-[var(--color-accent)] transition-colors duration-150 ease-snap"
+      className="text-[40px] font-bold font-sans mb-1 leading-none"
     >
       {from}+
     </span>

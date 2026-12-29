@@ -43,7 +43,6 @@ html, body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 .skip-link {
@@ -69,6 +68,21 @@ html, body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Small text links get a 44px touch area without changing how they look */
+.tap { position: relative; }
+.tap::after { content: ""; position: absolute; inset: -14px -8px; }
+
+/* CSS, not JS, so the name shows before the scripts load */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+}
+.rise { animation: rise 450ms var(--ease-snap) backwards; }
+
+/* Eased stops, so the hero dots have no visible end line */
+.fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.74) 72%, rgb(0 0 0 / 0.32) 84%, rgb(0 0 0 / 0.08) 94%, transparent);
 }
 
 section[id] { scroll-margin-top: 4rem; }

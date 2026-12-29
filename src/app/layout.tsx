@@ -66,17 +66,17 @@ export const metadata: Metadata = {
   },
 };
 
-import Cursor from "@/components/Cursor";
+import Link from "next/link";
 import Navigation from "@/components/Navigation";
-import PageLoader from "@/components/PageLoader";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}>
-      <body className="relative bg-[var(--background)] text-[var(--foreground)] min-h-screen font-sans selection:bg-[var(--foreground)] selection:text-[var(--background)]">
-        <a href="#work" className="skip-link">Skip to work</a>
-        <PageLoader />
-        <Cursor />
+      <body className="relative bg-[var(--background)] text-[var(--foreground)] min-h-svh font-sans selection:bg-[var(--foreground)] selection:text-[var(--background)]">
+        <Link href="/#work" className="skip-link">Skip to work</Link>
+        <noscript>
+          <style>{`main [style*="opacity"] { opacity: 1 !important; transform: none !important; }`}</style>
+        </noscript>
         <Navigation />
         <main className="relative z-10">{children}</main>
       </body>

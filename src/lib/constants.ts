@@ -2,17 +2,17 @@
 export const COLORS = {
   dark: "#0A0A0A",
   light: "#FAFAFA",
-  warm: "#F5F4EF",
+  warm: "#F4F4F4",
   border: "#E5E5E5",
   accent: "var(--color-accent)",
 } as const;
 
 // ─── Navigation links ─────────────────────────────────────────────────────────
 export const NAV_LINKS = [
-  { href: "#work",       label: "Work",       id: "work"       },
-  { href: "#internships",label: "Internships", id: "internships"},
-  { href: "#experience", label: "Leadership",  id: "experience" },
-  { href: "#hackathons", label: "Hackathons",  id: "hackathons" },
+  { href: "/#work",       label: "Work",       id: "work"       },
+  { href: "/#internships",label: "Internships", id: "internships"},
+  { href: "/#experience", label: "Leadership",  id: "experience" },
+  { href: "/#hackathons", label: "Hackathons",  id: "hackathons" },
 ] as const;
 
 // ─── Footer social links ──────────────────────────────────────────────────────

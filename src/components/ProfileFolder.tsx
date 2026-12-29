@@ -48,7 +48,7 @@ export default function ProfileFolder({ repos }: { repos?: number }) {
       name: "FORESE",
       note: "Executive Director",
       href: "https://forese.co.in",
-      tone: "bg-[#DEDEDB] text-[#0A0A0A]",
+      tone: "bg-[#DEDEDE] text-[#0A0A0A]",
       art: (
         <span className="absolute inset-0 flex flex-col justify-center px-4 md:px-5">
           <span className="font-sans font-bold text-4xl md:text-6xl tracking-tighter leading-none">900+</span>

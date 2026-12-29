@@ -29,7 +29,7 @@ export const internships = [
     client: "Citi",
     role: "Intern",
     duration: "Nov 2026 – Dec 2026",
-    status: "COMPLETED · 2026",
+    status: "Completed · 2026",
     bullets: [
       "Built an AI Financial Assistant for Citi in a three-person team, on a Groq-hosted LLM with local Qwen3 8B via Ollama as fallback. I built the chatbot, which answers questions about a user's own expenses and general personal finance, plus its API and the React interface.",
       "Designed the LangGraph workflow: the team's expense-analysis functions are wrapped as tools so the model explains real numbers instead of guessing them, and a router sends each question to the expense tools or the finance knowledge base.",
@@ -42,7 +42,7 @@ export const internships = [
     company: "Future Interns",
     role: "Machine Learning Intern",
     duration: "Dec 2025 (1 Month)",
-    status: "COMPLETED · 2025",
+    status: "Completed · 2025",
     bullets: [
       "Built ML pipelines for customer churn prediction, sales forecasting and a customer support chatbot."
     ]
@@ -52,7 +52,7 @@ export const internships = [
     company: "3Skill",
     role: "Machine Learning Intern",
     duration: "Nov 2025 – Dec 2025",
-    status: "COMPLETED · 2025",
+    status: "Completed · 2025",
     bullets: [
       "Developed an end-to-end Wine Quality Prediction system using Python, Pandas, and Scikit-learn.",
       "Implemented data preprocessing, feature engineering, model training, hyperparameter tuning, and evaluation to predict wine quality from physicochemical attributes."

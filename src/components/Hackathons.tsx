@@ -17,9 +17,9 @@ export default function Hackathons() {
   return (
     <section
       id="hackathons"
-      className="pt-16 pb-24 w-full bg-[#0A0A0A] text-[#EDEDED] relative z-20 overflow-hidden"
+      className="pt-16 pb-24 px-6 md:px-12 w-full bg-[#0A0A0A] text-[#EDEDED] relative z-20 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+      <div className="max-w-7xl mx-auto">
 
         {/* Header row + arrow buttons */}
         <div className="flex items-end justify-between mb-12">
@@ -38,21 +38,21 @@ export default function Hackathons() {
 
           {/* Scroll hint + arrows */}
           <div className="hidden md:flex flex-col items-end gap-3 shrink-0 pb-1">
-            <span className="font-mono text-xs uppercase tracking-widest text-white/60">
-              scroll to explore
+            <span className="text-sm text-white/60">
+              Scroll to explore
             </span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => scrollBy(-1)}
                 aria-label="Previous"
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-[color,border-color,transform] duration-150 ease-snap active:scale-[0.97]"
+                className="flex items-center justify-center relative after:absolute after:-inset-1 w-9 h-9 rounded-full border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-[color,border-color,transform] duration-150 ease-snap active:scale-[0.97]"
               >
                 ←
               </button>
               <button
                 onClick={() => scrollBy(1)}
                 aria-label="Next"
-                className="flex items-center justify-center w-9 h-9 rounded-full border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-[color,border-color,transform] duration-150 ease-snap active:scale-[0.97]"
+                className="flex items-center justify-center relative after:absolute after:-inset-1 w-9 h-9 rounded-full border border-white/10 text-white/70 hover:text-white hover:border-white/30 transition-[color,border-color,transform] duration-150 ease-snap active:scale-[0.97]"
               >
                 →
               </button>
@@ -76,10 +76,10 @@ export default function Hackathons() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-              className="shrink-0 w-[85vw] md:w-[400px] flex flex-col bg-white/5 border border-white/10 p-8 group hover:border-white/20 transition-[border-color,background-color] duration-200 ease-snap cursor-default"
+              className="shrink-0 w-[85vw] md:w-[400px] flex flex-col bg-white/5 border border-white/10 p-8"
             >
               <div className="flex flex-col h-full">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--color-accent)] mb-2">
+                <span className="text-sm font-medium text-[var(--color-accent)] mb-2">
                   {hackathon.name}
                 </span>
 
@@ -94,7 +94,7 @@ export default function Hackathons() {
                 <div className="flex flex-col gap-4 mt-auto">
                   <div className="flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0" />
-                    <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#EDEDED]/70">
+                    <span className="text-sm text-[#EDEDED]/70">
                       {hackathon.achievement}
                     </span>
                   </div>
@@ -119,8 +119,8 @@ export default function Hackathons() {
         </div>
 
         {/* Mobile scroll hint */}
-        <p className="md:hidden font-mono text-xs uppercase tracking-widest text-white/60 mt-4">
-          ← swipe to explore →
+        <p className="md:hidden text-sm text-white/60 mt-4">
+          ← Swipe to explore →
         </p>
 
       </div>

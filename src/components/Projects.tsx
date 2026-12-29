@@ -37,8 +37,8 @@ export default async function Projects() {
   );
 
   return (
-    <section id="work" className="pt-16 md:pt-24 pb-0 w-full bg-[#FAFAFA] text-[#0A0A0A] relative z-20 overflow-hidden">
-      <div className="max-w-7xl mx-auto flex flex-col items-start mb-10 px-6 md:px-12">
+    <section id="work" className="pt-16 md:pt-24 pb-0 px-6 md:px-12 w-full bg-[#FAFAFA] text-[#0A0A0A] relative z-20 overflow-hidden">
+      <div className="max-w-7xl mx-auto flex flex-col items-start mb-10">
         
         <SectionHeader 
           title={
@@ -52,12 +52,11 @@ export default async function Projects() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto flex flex-col border-t border-[#E5E5E5] pt-4 px-6 md:px-12">
+      <div className="max-w-7xl mx-auto flex flex-col border-t border-[#E5E5E5] pt-4">
         {projectsData.map((project, index) => (
           <ProjectRow 
             key={project.id}
             index={index}
-            id={project.id}
             title={project.title}
             description={project.description}
             architecture={project.architecture}
@@ -72,9 +71,9 @@ export default async function Projects() {
           href="https://github.com/ananyascodehq" 
           target="_blank" 
           rel="noreferrer"
-          className="group flex items-center gap-2 px-6 py-3 border border-[#0A0A0A]/20 rounded-full font-mono text-sm uppercase tracking-widest hover:bg-[#0A0A0A] hover:text-[#FAFAFA] transition-[background-color,color,transform] duration-200 ease-snap active:scale-[0.97] bg-[#FAFAFA] relative z-10"
+          className="group flex items-center gap-2 px-6 py-3 border border-[#0A0A0A]/20 rounded-full text-sm font-medium whitespace-nowrap hover:bg-[#0A0A0A] hover:text-[#FAFAFA] transition-[background-color,color,transform] duration-200 ease-snap active:scale-[0.97] bg-[#FAFAFA] relative z-10"
         >
-          View More on GitHub
+          View more on GitHub
           <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 ease-snap" />
         </a>
       </div>
