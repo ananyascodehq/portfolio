@@ -734,16 +734,19 @@ const solvePin = (body: Body, grab: Grab, target: THREE.Vector3) => {
   pushBody(body, r, normal.multiplyScalar(lambda));
 };
 
+// A slight tilt: starting sideways swung the card across the hero text
+const INTRO_TILT = 0.08;
+
 const placeHanging = (sim: Simulation, layout: CardLayout, intro: boolean) => {
   const { nodes, previous, velocities, body, anchor } = sim;
+  const tilt = intro ? INTRO_TILT : 0;
   nodes[0].copy(anchor);
   for (let i = 1; i <= JOINTS; i++) {
     nodes[i].copy(nodes[i - 1]);
-    if (intro) nodes[i].x += sim.rest;
-    else nodes[i].y -= sim.rest;
+    nodes[i].x += sim.rest * Math.sin(tilt);
+    nodes[i].y -= sim.rest * Math.cos(tilt);
   }
-  body.quaternion.identity();
-  if (intro) body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI / 2);
+  body.quaternion.setFromAxisAngle(new THREE.Vector3(0, 0, 1), tilt);
   body.hang.set(0, layout.hangY, 0);
   const offset = scratch.a.copy(body.hang).applyQuaternion(body.quaternion);
   body.position.copy(nodes[JOINTS]).sub(offset);
